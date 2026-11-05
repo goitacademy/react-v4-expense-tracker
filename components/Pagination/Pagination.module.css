@@ -1,0 +1,29 @@
+/* <nav>: Previous, «Page 2 of 4», Next.
+   Previous і Next — <ButtonLink variant="secondary">;
+   на першій сторінці немає Previous, на останній — Next.
+   Сітка з трьох колонок тримає «Page 2 of 4» по центру,
+   коли одного з посилань немає. */
+.pagination {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  justify-items: start;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+/* Previous притиснуто до центру */
+.pagination a:first-child {
+  justify-self: end;
+}
+
+.info {
+  grid-column: 2;
+  font-size: 15px;
+  color: var(--color-text-secondary);
+}
+
+/* Номер поточної сторінки: <strong> всередині .info */
+.info strong {
+  color: var(--color-text);
+}
