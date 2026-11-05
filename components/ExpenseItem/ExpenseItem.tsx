@@ -1,0 +1,22 @@
+import type { Expense } from "@/types/expense";
+import { formatAmount } from "@/utils/formatAmount";
+import { formatDate } from "@/utils/formatDate";
+import styles from "./ExpenseItem.module.css";
+
+type ExpenseItemProps = {
+  expense: Expense;
+};
+
+export function ExpenseItem({ expense }: ExpenseItemProps) {
+  return (
+    <div className={styles.item}>
+      <span className={styles.body}>
+        <span className={styles.title}>{expense.title}</span>
+        <span className={styles.meta}>
+          {expense.category.name} · {formatDate(expense.date)}
+        </span>
+      </span>
+      <span className={styles.amount}>{formatAmount(expense.amount)}</span>
+    </div>
+  );
+}
