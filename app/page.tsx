@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/Button/ButtonLink";
 import styles from "./page.module.css";
 
 export default function HomePage() {
@@ -10,6 +12,12 @@ export default function HomePage() {
           Write down every expense, sort it by category and see how much you
           spent this month.
         </p>
+        <div className={styles.actions}>
+          <ButtonLink href="/expenses">
+            View expenses
+            <ArrowRight size={18} />
+          </ButtonLink>
+        </div>
       </div>
     </section>
   );
