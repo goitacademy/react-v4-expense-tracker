@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Plus } from "lucide-react";
+import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button/ButtonLink";
 import { ExpenseList } from "@/components/ExpenseList/ExpenseList";
 import {
@@ -17,6 +18,10 @@ import { CategoryTotals } from "@/components/CategoryTotals/CategoryTotals";
 import { MessagePanel } from "@/components/MessagePanel/MessagePanel";
 import { Pagination } from "@/components/Pagination/Pagination";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Expenses",
+};
 
 export default function ExpensesPage({ searchParams }: PageProps<"/expenses">) {
   return (
