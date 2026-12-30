@@ -3,18 +3,20 @@
 import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import type { Category } from "@/types/expense";
+import type { Category, Expense } from "@/types/expense";
 import { expenseFormSchema, type ExpenseFormValues } from "@/schemas/expenses";
-import { createExpenseAction } from "@/actions/expenses";
+import { createExpenseAction, updateExpenseAction } from "@/actions/expenses";
 import { Button } from "@/components/Button/Button";
 import { ButtonLink } from "@/components/Button/ButtonLink";
 import styles from "./ExpenseForm.module.css";
 
 type ExpenseFormProps = {
+  title: string;
   categories: Category[];
+  expense?: Expense;
 };
 
-export function ExpenseForm({ categories }: ExpenseFormProps) {
+export function ExpenseForm({ title, categories, expense }: ExpenseFormProps) {
   const titleId = useId();
   const amountId = useId();
   const dateId = useId();
@@ -29,19 +31,27 @@ export function ExpenseForm({ categories }: ExpenseFormProps) {
     resolver: zodResolver(expenseFormSchema),
     mode: "onTouched",
     defaultValues: {
-      title: "",
-      amount: "",
-      date: "",
-      categoryId: "",
+      title: expense?.title ?? "",
+      amount: expense ? expense.amount / 100 : "",
+      date: expense?.date ?? "",
+      categoryId: expense?.category.id ?? "",
     },
   });
 
   useEffect(() => {
+    if (expense) {
+      return;
+    }
+
     return () => reset();
-  }, [reset]);
+  }, [expense, reset]);
 
   const handleFormSubmit = async (values: ExpenseFormValues) => {
-    await createExpenseAction(values);
+    if (expense) {
+      await updateExpenseAction(expense.id, values);
+    } else {
+      await createExpenseAction(values);
+    }
   };
 
   return (
@@ -50,7 +60,7 @@ export function ExpenseForm({ categories }: ExpenseFormProps) {
       noValidate
       onSubmit={handleSubmit(handleFormSubmit)}
     >
-      <h1 className={styles.title}>New expense</h1>
+      <h1 className={styles.title}>{title}</h1>
 
       <div className="field">
         <label className="label" htmlFor={titleId}>
@@ -143,7 +153,10 @@ export function ExpenseForm({ categories }: ExpenseFormProps) {
         <Button type="submit" disabled={isSubmitting}>
           {isSubmitting ? "Saving…" : "Save expense"}
         </Button>
-        <ButtonLink href="/expenses" variant="ghost">
+        <ButtonLink
+          href={expense ? `/expenses/${expense.id}` : "/expenses"}
+          variant="ghost"
+        >
           Cancel
         </ButtonLink>
       </div>

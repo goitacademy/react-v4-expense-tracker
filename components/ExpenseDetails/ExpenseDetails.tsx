@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import { ChevronLeft, Pencil } from "lucide-react";
 import Image from "next/image";
 import type { Expense } from "@/types/expense";
 import { formatAmount } from "@/utils/formatAmount";
 import { formatDate } from "@/utils/formatDate";
+import { ButtonLink } from "@/components/Button/ButtonLink";
 import { DeleteButton } from "@/components/DeleteButton/DeleteButton";
 import styles from "./ExpenseDetails.module.css";
 
@@ -41,6 +42,10 @@ export function ExpenseDetails({ expense }: ExpenseDetailsProps) {
           </div>
         </dl>
         <div className={styles.actions}>
+          <ButtonLink href={`/expenses/${expense.id}/edit`} variant="secondary">
+            <Pencil size={18} />
+            Edit
+          </ButtonLink>
           <DeleteButton expenseId={expense.id} />
         </div>
       </article>
